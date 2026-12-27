@@ -1,0 +1,1219 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #050505;
+  --text: #f5f3ff;
+  --muted: #9290a8;
+  --purple: #ffffff;
+  --pink: #ffffff;
+  --glass: rgba(255,255,255,.055);
+  --border: rgba(255,255,255,.10);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 5%, rgba(255,255,255,.19), transparent 40%),
+    radial-gradient(ellipse at 95% 35%, rgba(255,255,255,.12), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+  padding: max(22px, env(safe-area-inset-top)) 20px
+    max(30px, env(safe-area-inset-bottom));
+}
+
+.topbar, .brand, .hero-top, .hero-bottom,
+.section-heading, .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#ffffff,#ffffff);
+  color: white;
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: 0 0 28px rgba(255,255,255,.25);
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand-subtitle, .eyebrow {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.icon-button, .close-button {
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: white;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  font-size: 20px;
+}
+
+.greeting {
+  margin: 42px 0 25px;
+}
+
+.date-label {
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.greeting h1 {
+  margin: 10px 0 6px;
+  font-size: clamp(29px, 8vw, 42px);
+  letter-spacing: -1.7px;
+}
+
+.greeting h1 span {
+  color: var(--purple);
+}
+
+.greeting p, .bottom-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.glass {
+  background: linear-gradient(135deg,
+    rgba(255,255,255,.105),
+    rgba(255,255,255,.025));
+  border: 1px solid var(--border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 18px 55px rgba(0,0,0,.2);
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  border-radius: 27px;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  right: -100px;
+  top: -110px;
+  background: rgba(255,255,255,.20);
+  filter: blur(65px);
+  pointer-events: none;
+}
+
+.hero-top {
+  justify-content: flex-start;
+  gap: 9px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px #ffffff;
+}
+
+.next-label, .countdown-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  margin-top: 31px;
+}
+
+.hero-card h2 {
+  font-size: 30px;
+  margin: 9px 0 5px;
+  letter-spacing: -.8px;
+}
+
+.lesson-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.countdown-block {
+  margin: 26px 0 18px;
+}
+
+.countdown-label {
+  margin: 0 0 7px;
+}
+
+.countdown {
+  font-size: clamp(39px, 12vw, 55px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 5px;
+  background: rgba(255,255,255,.09);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#ffffff,#ffffff);
+  border-radius: 10px;
+  transition: width .5s ease;
+}
+
+.hero-bottom {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 13px;
+}
+
+.schedule-section {
+  margin-top: 37px;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 23px;
+  margin: 5px 0 0;
+}
+
+.add-button {
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.3);
+  color: #ffffff;
+  border-radius: 13px;
+  padding: 11px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.day-selector {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 13px;
+}
+
+.day-selector::-webkit-scrollbar {
+  display: none;
+}
+
+.day-button {
+  flex: 1;
+  min-width: 42px;
+  padding: 12px 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.day-button.active {
+  color: white;
+  border-color: rgba(255,255,255,.65);
+  background: rgba(255,255,255,.23);
+}
+
+.day-button.today:not(.active) {
+  border-color: rgba(255,255,255,.35);
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  animation: appear .25s ease both;
+}
+
+.lesson-number {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255,255,255,.13);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.lesson-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.lesson-time {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.lesson-duration {
+  font-size: 11px;
+  color: #ffffff;
+}
+
+.empty-state {
+  padding: 30px 15px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.bottom-info {
+  margin-top: 28px;
+  border-radius: 20px;
+  padding: 17px;
+  display: flex;
+  gap: 13px;
+}
+
+.info-icon {
+  color: #ffffff;
+  font-size: 23px;
+}
+
+.bottom-info strong {
+  font-size: 13px;
+}
+
+.bottom-info p {
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+footer {
+  text-align: center;
+  color: #888888;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+
+footer span {
+  color: var(--purple);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(9px);
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 500px;
+  padding: 23px;
+  border-radius: 25px;
+  margin-bottom: env(safe-area-inset-bottom);
+  animation: slideUp .25s ease;
+}
+
+.modal-header {
+  margin-bottom: 24px;
+}
+
+.modal-header h2 {
+  font-size: 23px;
+  margin: 7px 0 0;
+}
+
+.close-button {
+  width: 35px;
+  height: 35px;
+  font-size: 15px;
+}
+
+form label {
+  display: block;
+  color: #c4c0d5;
+  font-size: 12px;
+  margin: 17px 0 8px;
+}
+
+form input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,.25);
+  color: white;
+  outline: none;
+}
+
+form input:focus {
+  border-color: var(--purple);
+}
+
+form input[type="time"] {
+  color-scheme: dark;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.primary-button, .delete-button {
+  width: 100%;
+  border: 0;
+  padding: 15px;
+  border-radius: 14px;
+  margin-top: 23px;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(110deg,#ffffff,#ffffff);
+}
+
+.delete-button {
+  margin-top: 10px;
+  background: rgba(239,68,68,.13);
+  color: #fca5a5;
+  border: 1px solid rgba(239,68,68,.25);
+}
+
+.toast {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(25px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  background: #202020;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 13px;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 600px) {
+  .app { padding-top: 35px; }
+  .hero-card { padding: 30px; }
+  .modal-overlay { align-items: center; }
+}
+
+/* ===== SCHOOL TIME: BLACK & WHITE EDITION ===== */
+
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --accent: #ffffff;
+  --accent-color: #ffffff;
+  --text: #ffffff;
+  --text-primary: #ffffff;
+  --text-secondary: #999999;
+  --glass: rgba(255,255,255,0.055);
+  --glass-border: rgba(255,255,255,0.12);
+}
+
+html, body {
+  background: #050505 !important;
+  color: #fff !important;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 15% 5%, rgba(255,255,255,0.075), transparent 38%),
+    radial-gradient(ellipse at 90% 80%, rgba(255,255,255,0.045), transparent 35%) !important;
+}
+
+.glass,
+.card,
+.lesson-card,
+.modal-content,
+header,
+.settings-card {
+  background: rgba(255,255,255,0.055) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+button,
+.btn,
+.add-btn {
+  transition: all 0.25s ease;
+}
+
+button.primary,
+.btn-primary,
+.add-btn {
+  background: #fff !important;
+  color: #050505 !important;
+  border: 1px solid #fff !important;
+}
+
+button:not(.primary):not(.btn-primary):not(.add-btn) {
+  color: #fff;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.active,
+.active-day,
+.day-btn.active,
+.selected {
+  background: #fff !important;
+  color: #050505 !important;
+  border-color: #fff !important;
+}
+
+h1, h2, h3, h4,
+strong,
+.title {
+  color: #fff !important;
+}
+
+p, small, .muted, .subtitle {
+  color: #a3a3a3;
+}
+
+input,
+select,
+textarea {
+  background: rgba(255,255,255,0.06) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #777 !important;
+}
+
+.progress,
+.progress-track {
+  background: rgba(255,255,255,0.12) !important;
+}
+
+.progress-fill {
+  background: #fff !important;
+}
+
+.lesson-card:hover,
+.glass:hover {
+  border-color: rgba(255,255,255,0.28) !important;
+}
+
+.modal,
+.overlay {
+  background: rgba(0,0,0,0.82) !important;
+}
+
+.toast {
+  background: #fff !important;
+  color: #050505 !important;
+  border: 1px solid #fff !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+
+/* ===== FINAL PURE MONOCHROME OVERRIDE ===== */
+
+:root {
+  --bg: #050505 !important;
+  --text: #ffffff !important;
+  --muted: #999999 !important;
+  --purple: #ffffff !important;
+  --pink: #bdbdbd !important;
+  --accent: #ffffff !important;
+  --accent-color: #ffffff !important;
+  --glass: rgba(255,255,255,.055) !important;
+  --border: rgba(255,255,255,.14) !important;
+}
+
+/* Основной фон */
+html, body {
+  background-color: #050505 !important;
+  color: #ffffff !important;
+}
+
+/* Все основные кнопки и вкладки */
+button,
+.tab,
+.tab-btn,
+.nav-item,
+.day-btn,
+.day,
+.switch,
+.toggle,
+.chip {
+  border-color: rgba(255,255,255,.2) !important;
+}
+
+/* Активные состояния */
+button.active,
+.tab.active,
+.tab-btn.active,
+.nav-item.active,
+.day-btn.active,
+.day.active,
+.selected,
+.active-day,
+[aria-selected="true"] {
+  background: #ffffff !important;
+  color: #050505 !important;
+  border-color: #ffffff !important;
+}
+
+/* Убираем фиолетовые градиенты */
+button.primary,
+.btn-primary,
+.add-btn,
+.progress-fill,
+.progress-bar,
+.progress-fill::before {
+  background: #ffffff !important;
+  color: #050505 !important;
+  box-shadow: none !important;
+}
+
+/* Цветные декоративные элементы */
+.badge,
+.status,
+.status-dot,
+.lesson-indicator,
+.accent,
+.highlight {
+  border-color: rgba(255,255,255,.35) !important;
+  color: #ffffff !important;
+}
+
+/* Полосы прогресса */
+.progress,
+.progress-track {
+  background: rgba(255,255,255,.12) !important;
+}
+
+.progress-fill {
+  background: #ffffff !important;
+}
+
+/* Поля ввода */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.1) !important;
+}
+
+/* Эффекты наведения */
+button:hover,
+.tab:hover,
+.day-btn:hover,
+.nav-item:hover {
+  border-color: rgba(255,255,255,.55) !important;
+}
+
+/* Убираем цветные тени */
+* {
+  text-shadow: none;
+}
+
+
+/* Schedule action buttons */
+
+.schedule-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.copy-button {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.07);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.copy-button:active {
+  transform: scale(.96);
+}
+
+/* ===== COPY SCHEDULE DIALOG ===== */
+
+.copy-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.copy-overlay[hidden] {
+  display: none;
+}
+
+.copy-dialog {
+  width: 100%;
+  max-width: 390px;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 24px;
+  background: #111;
+  color: #fff;
+  box-shadow: 0 25px 80px rgba(0,0,0,.55);
+}
+
+.copy-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.copy-dialog-header h2 {
+  margin-top: 8px;
+  font-size: 21px;
+}
+
+.copy-description {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 18px 0;
+}
+
+.copy-day-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.copy-day-option {
+  width: 100%;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #333;
+  border-radius: 13px;
+  background: #1b1b1b;
+  color: white;
+  text-align: left;
+}
+
+.copy-day-option:disabled {
+  opacity: .35;
+}
+
+.copy-day-option:not(:disabled):active {
+  background: #fff;
+  color: #000;
+}
+
+.copy-day-arrow {
+  font-size: 18px;
+}
+
+.copy-confirm,
+.copy-cancel {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.copy-confirm {
+  background: #fff;
+  color: #000;
+  border: 1px solid #fff;
+}
+
+.copy-cancel {
+  background: #222;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+/* Black text on white buttons */
+.add-button,
+.save-button,
+.copy-confirm,
+button.white-button {
+  color: #000 !important;
+}
+
+/* Correct text color on white buttons */
+.add-button,
+.primary-button,
+.copy-confirm,
+.logo-icon {
+  color: #000000 !important;
+}
+
+/* Add button: white text */
+.add-button {
+  color: #ffffff !important;
+}
+
+/* ===== SPLASH SCREEN ===== */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+
+.splash-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: splashAppear .8s ease both;
+}
+
+.splash-logo {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 25px;
+  background: linear-gradient(145deg,#fff,#bdbdbd);
+  color: #000;
+  font-size: 38px;
+  font-weight: 900;
+  box-shadow: 0 0 55px rgba(255,255,255,.13);
+}
+
+.splash-title {
+  margin-top: 24px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.splash-subtitle {
+  margin-top: 8px;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.splash-loader {
+  width: 105px;
+  height: 2px;
+  margin-top: 40px;
+  overflow: hidden;
+  background: #292929;
+  border-radius: 5px;
+}
+
+.splash-loader span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #fff;
+  animation: splashLoading 1.2s ease-in-out infinite;
+}
+
+@keyframes splashLoading {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(260%); }
+}
+
+@keyframes splashAppear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== FIRST LAUNCH INTRO ===== */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 19000;
+  display: none;
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.09),transparent 48%),
+    #050505;
+  color: #fff;
+  padding: max(25px, env(safe-area-inset-top)) 23px
+           max(22px, env(safe-area-inset-bottom));
+}
+
+.intro-screen.is-visible {
+  display: block;
+  animation: introAppear .5s ease both;
+}
+
+.intro-content {
+  width: 100%;
+  max-width: 460px;
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #999;
+  font-size: 9px;
+  letter-spacing: 1.7px;
+  font-weight: 700;
+}
+
+.intro-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #fff;
+  color: #000;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.intro-visual {
+  position: relative;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  margin: 15px 0 5px;
+}
+
+.intro-orbit {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%;
+  box-shadow: 0 0 45px rgba(255,255,255,.04);
+}
+
+.orbit-two {
+  width: 112px;
+  height: 112px;
+  border-color: rgba(255,255,255,.28);
+}
+
+.intro-center {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  background: linear-gradient(145deg,#fff,#aaa);
+  color: #050505;
+  font-size: 25px;
+  font-weight: 900;
+  box-shadow: 0 0 55px rgba(255,255,255,.2);
+}
+
+.intro-copy .eyebrow {
+  color: #aaa;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.intro-copy h1 {
+  margin: 12px 0;
+  font-size: clamp(29px, 8vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -1.3px;
+}
+
+.intro-copy h1 span {
+  color: #999;
+}
+
+.intro-copy > p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.intro-features {
+  display: grid;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.intro-feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px;
+  background: rgba(255,255,255,.045);
+}
+
+.feature-symbol {
+  color: #888;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.intro-feature strong,
+.intro-feature small {
+  display: block;
+}
+
+.intro-feature strong {
+  color: #fff;
+  font-size: 12px;
+}
+
+.intro-feature small {
+  margin-top: 4px;
+  color: #888;
+  font-size: 10px;
+}
+
+.intro-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.intro-continue {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #fff;
+  border-radius: 15px;
+  background: #fff;
+  color: #000 !important;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.intro-continue span {
+  margin-left: 8px;
+  font-size: 17px;
+}
+
+.intro-skip {
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: #999 !important;
+  font-size: 12px;
+}
+
+@keyframes introAppear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SCHOOL TIME BRAND LOGO ===== */
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+  border: 1px solid rgba(160, 100, 255, .35);
+  box-shadow: 0 0 22px rgba(130, 65, 255, .2);
+}
+
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.splash-logo {
+  width: 112px;
+  height: 112px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(170, 120, 255, .4);
+  border-radius: 28px;
+  background: #000;
+  box-shadow: 0 0 55px rgba(130, 65, 255, .25);
+  animation: schoolLogoFloat 4s ease-in-out infinite;
+}
+
+.splash-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro-mark {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+  border: 1px solid rgba(160, 100, 255, .4);
+}
+
+.intro-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro-visual {
+  height: 210px;
+  display: grid;
+  place-items: center;
+}
+
+.intro-main-logo {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(130, 65, 255, .3));
+  animation: schoolLogoFloat 5s ease-in-out infinite;
+}
+
+@keyframes schoolLogoFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo,
+  .intro-main-logo {
+    animation: none;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.schooltime.app",
+  "appName": "SCHOOL TIME",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

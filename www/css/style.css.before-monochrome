@@ -1,0 +1,722 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #090912;
+  --text: #f5f3ff;
+  --muted: #9290a8;
+  --purple: #a78bfa;
+  --pink: #e879f9;
+  --glass: rgba(255,255,255,.055);
+  --border: rgba(255,255,255,.10);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 5%, rgba(110,75,210,.19), transparent 40%),
+    radial-gradient(ellipse at 95% 35%, rgba(160,70,200,.12), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+  padding: max(22px, env(safe-area-inset-top)) 20px
+    max(30px, env(safe-area-inset-bottom));
+}
+
+.topbar, .brand, .hero-top, .hero-bottom,
+.section-heading, .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#a78bfa,#6d48bd);
+  color: white;
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: 0 0 28px rgba(167,139,250,.25);
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand-subtitle, .eyebrow {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.icon-button, .close-button {
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: white;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  font-size: 20px;
+}
+
+.greeting {
+  margin: 42px 0 25px;
+}
+
+.date-label {
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.greeting h1 {
+  margin: 10px 0 6px;
+  font-size: clamp(29px, 8vw, 42px);
+  letter-spacing: -1.7px;
+}
+
+.greeting h1 span {
+  color: var(--purple);
+}
+
+.greeting p, .bottom-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.glass {
+  background: linear-gradient(135deg,
+    rgba(255,255,255,.105),
+    rgba(255,255,255,.025));
+  border: 1px solid var(--border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 18px 55px rgba(0,0,0,.2);
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  border-radius: 27px;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  right: -100px;
+  top: -110px;
+  background: rgba(167,139,250,.20);
+  filter: blur(65px);
+  pointer-events: none;
+}
+
+.hero-top {
+  justify-content: flex-start;
+  gap: 9px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #c4b5fd;
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 12px #a78bfa;
+}
+
+.next-label, .countdown-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  margin-top: 31px;
+}
+
+.hero-card h2 {
+  font-size: 30px;
+  margin: 9px 0 5px;
+  letter-spacing: -.8px;
+}
+
+.lesson-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.countdown-block {
+  margin: 26px 0 18px;
+}
+
+.countdown-label {
+  margin: 0 0 7px;
+}
+
+.countdown {
+  font-size: clamp(39px, 12vw, 55px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 5px;
+  background: rgba(255,255,255,.09);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#8b5cf6,#e879f9);
+  border-radius: 10px;
+  transition: width .5s ease;
+}
+
+.hero-bottom {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 13px;
+}
+
+.schedule-section {
+  margin-top: 37px;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 23px;
+  margin: 5px 0 0;
+}
+
+.add-button {
+  background: rgba(167,139,250,.13);
+  border: 1px solid rgba(167,139,250,.3);
+  color: #d7c7ff;
+  border-radius: 13px;
+  padding: 11px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.day-selector {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 13px;
+}
+
+.day-selector::-webkit-scrollbar {
+  display: none;
+}
+
+.day-button {
+  flex: 1;
+  min-width: 42px;
+  padding: 12px 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.day-button.active {
+  color: white;
+  border-color: rgba(167,139,250,.65);
+  background: rgba(139,92,246,.23);
+}
+
+.day-button.today:not(.active) {
+  border-color: rgba(167,139,250,.35);
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  animation: appear .25s ease both;
+}
+
+.lesson-number {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(167,139,250,.13);
+  color: #c4b5fd;
+  font-weight: 700;
+}
+
+.lesson-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.lesson-time {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.lesson-duration {
+  font-size: 11px;
+  color: #bda9ff;
+}
+
+.empty-state {
+  padding: 30px 15px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.bottom-info {
+  margin-top: 28px;
+  border-radius: 20px;
+  padding: 17px;
+  display: flex;
+  gap: 13px;
+}
+
+.info-icon {
+  color: #c4b5fd;
+  font-size: 23px;
+}
+
+.bottom-info strong {
+  font-size: 13px;
+}
+
+.bottom-info p {
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+footer {
+  text-align: center;
+  color: #68667c;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+
+footer span {
+  color: var(--purple);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(9px);
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 500px;
+  padding: 23px;
+  border-radius: 25px;
+  margin-bottom: env(safe-area-inset-bottom);
+  animation: slideUp .25s ease;
+}
+
+.modal-header {
+  margin-bottom: 24px;
+}
+
+.modal-header h2 {
+  font-size: 23px;
+  margin: 7px 0 0;
+}
+
+.close-button {
+  width: 35px;
+  height: 35px;
+  font-size: 15px;
+}
+
+form label {
+  display: block;
+  color: #c4c0d5;
+  font-size: 12px;
+  margin: 17px 0 8px;
+}
+
+form input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,.25);
+  color: white;
+  outline: none;
+}
+
+form input:focus {
+  border-color: var(--purple);
+}
+
+form input[type="time"] {
+  color-scheme: dark;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.primary-button, .delete-button {
+  width: 100%;
+  border: 0;
+  padding: 15px;
+  border-radius: 14px;
+  margin-top: 23px;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(110deg,#7854d8,#a78bfa);
+}
+
+.delete-button {
+  margin-top: 10px;
+  background: rgba(239,68,68,.13);
+  color: #fca5a5;
+  border: 1px solid rgba(239,68,68,.25);
+}
+
+.toast {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(25px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  background: #28243b;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 13px;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 600px) {
+  .app { padding-top: 35px; }
+  .hero-card { padding: 30px; }
+  .modal-overlay { align-items: center; }
+}
+
+/* ===== SCHOOL TIME: BLACK & WHITE EDITION ===== */
+
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --accent: #ffffff;
+  --accent-color: #ffffff;
+  --text: #ffffff;
+  --text-primary: #ffffff;
+  --text-secondary: #999999;
+  --glass: rgba(255,255,255,0.055);
+  --glass-border: rgba(255,255,255,0.12);
+}
+
+html, body {
+  background: #050505 !important;
+  color: #fff !important;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 15% 5%, rgba(255,255,255,0.075), transparent 38%),
+    radial-gradient(ellipse at 90% 80%, rgba(255,255,255,0.045), transparent 35%) !important;
+}
+
+.glass,
+.card,
+.lesson-card,
+.modal-content,
+header,
+.settings-card {
+  background: rgba(255,255,255,0.055) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+button,
+.btn,
+.add-btn {
+  transition: all 0.25s ease;
+}
+
+button.primary,
+.btn-primary,
+.add-btn {
+  background: #fff !important;
+  color: #050505 !important;
+  border: 1px solid #fff !important;
+}
+
+button:not(.primary):not(.btn-primary):not(.add-btn) {
+  color: #fff;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.active,
+.active-day,
+.day-btn.active,
+.selected {
+  background: #fff !important;
+  color: #050505 !important;
+  border-color: #fff !important;
+}
+
+h1, h2, h3, h4,
+strong,
+.title {
+  color: #fff !important;
+}
+
+p, small, .muted, .subtitle {
+  color: #a3a3a3;
+}
+
+input,
+select,
+textarea {
+  background: rgba(255,255,255,0.06) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #777 !important;
+}
+
+.progress,
+.progress-track {
+  background: rgba(255,255,255,0.12) !important;
+}
+
+.progress-fill {
+  background: #fff !important;
+}
+
+.lesson-card:hover,
+.glass:hover {
+  border-color: rgba(255,255,255,0.28) !important;
+}
+
+.modal,
+.overlay {
+  background: rgba(0,0,0,0.82) !important;
+}
+
+.toast {
+  background: #fff !important;
+  color: #050505 !important;
+  border: 1px solid #fff !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+
+/* ===== FINAL PURE MONOCHROME OVERRIDE ===== */
+
+:root {
+  --bg: #050505 !important;
+  --text: #ffffff !important;
+  --muted: #999999 !important;
+  --purple: #ffffff !important;
+  --pink: #bdbdbd !important;
+  --accent: #ffffff !important;
+  --accent-color: #ffffff !important;
+  --glass: rgba(255,255,255,.055) !important;
+  --border: rgba(255,255,255,.14) !important;
+}
+
+/* Основной фон */
+html, body {
+  background-color: #050505 !important;
+  color: #ffffff !important;
+}
+
+/* Все основные кнопки и вкладки */
+button,
+.tab,
+.tab-btn,
+.nav-item,
+.day-btn,
+.day,
+.switch,
+.toggle,
+.chip {
+  border-color: rgba(255,255,255,.2) !important;
+}
+
+/* Активные состояния */
+button.active,
+.tab.active,
+.tab-btn.active,
+.nav-item.active,
+.day-btn.active,
+.day.active,
+.selected,
+.active-day,
+[aria-selected="true"] {
+  background: #ffffff !important;
+  color: #050505 !important;
+  border-color: #ffffff !important;
+}
+
+/* Убираем фиолетовые градиенты */
+button.primary,
+.btn-primary,
+.add-btn,
+.progress-fill,
+.progress-bar,
+.progress-fill::before {
+  background: #ffffff !important;
+  color: #050505 !important;
+  box-shadow: none !important;
+}
+
+/* Цветные декоративные элементы */
+.badge,
+.status,
+.status-dot,
+.lesson-indicator,
+.accent,
+.highlight {
+  border-color: rgba(255,255,255,.35) !important;
+  color: #ffffff !important;
+}
+
+/* Полосы прогресса */
+.progress,
+.progress-track {
+  background: rgba(255,255,255,.12) !important;
+}
+
+.progress-fill {
+  background: #ffffff !important;
+}
+
+/* Поля ввода */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.1) !important;
+}
+
+/* Эффекты наведения */
+button:hover,
+.tab:hover,
+.day-btn:hover,
+.nav-item:hover {
+  border-color: rgba(255,255,255,.55) !important;
+}
+
+/* Убираем цветные тени */
+* {
+  text-shadow: none;
+}
+

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090912">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>SCHOOL TIME</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+  <!-- SPLASH SCREEN -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo"><img src="assets/school-time-logo.png" alt="SCHOOL TIME"></div>
+      <div class="splash-title">SCHOOL TIME</div>
+      <div class="splash-subtitle">YOUR SCHOOL ASSISTANT</div>
+      <div class="splash-loader"><span></span></div>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon"><img src="assets/school-time-logo.png" alt=""></div>
+        <div>
+          <div class="brand-name">SCHOOL TIME</div>
+          <div class="brand-subtitle">YOUR SCHOOL ASSISTANT</div>
+        </div>
+      </div>
+      <button class="icon-button" id="settingsBtn" aria-label="Настройки">⚙</button>
+    </header>
+
+    <main>
+      <section class="greeting">
+        <div class="date-label" id="dateLabel">ЗАГРУЗКА ДАТЫ</div>
+        <h1>Твоё расписание<span>.</span></h1>
+        <p>Всё под контролем. Успевай больше.</p>
+      </section>
+
+      <section class="hero-card glass">
+        <div class="hero-top">
+          <span class="status-dot"></span>
+          <span id="statusLabel">ПРОВЕРКА РАСПИСАНИЯ</span>
+        </div>
+
+        <div class="next-label">СЛЕДУЮЩИЙ УРОК</div>
+        <h2 id="nextSubject">Пока нет уроков</h2>
+        <div class="lesson-meta" id="lessonMeta">
+          Добавь предметы в расписание
+        </div>
+
+        <div class="countdown-block">
+          <div class="countdown-label" id="countdownLabel">ДО НАЧАЛА УРОКА</div>
+          <div class="countdown" id="countdown">--:--:--</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="hero-bottom">
+          <span id="startTime">Начало: --:--</span>
+          <span id="endTime">Конец: --:--</span>
+        </div>
+      </section>
+
+      <section class="schedule-section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">ТВОЯ НЕДЕЛЯ</div>
+            <h2>Расписание</h2>
+          </div>
+          <div class="schedule-actions">
+  <button class="copy-button" id="copyDayBtn">Копировать день</button>
+  <button class="add-button" id="addBtn">＋ Добавить</button>
+</div>
+        </div>
+
+        <div class="day-selector" id="daySelector"></div>
+        <div class="lesson-list" id="lessonList"></div>
+      </section>
+
+      <section class="bottom-info glass">
+        <div class="info-icon">✦</div>
+        <div>
+          <strong>Твой школьный ритм</strong>
+          <p>Настрой расписание один раз — SCHOOL TIME всё рассчитает автоматически.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      SCHOOL TIME <span>•</span> MADE FOR YOUR DAY
+    </footer>
+  </div>
+
+
+  <!-- FIRST LAUNCH INTRO -->
+  <div id="introScreen" class="intro-screen">
+    <div class="intro-content">
+      <div class="intro-top">
+        <div class="intro-mark"><img src="assets/school-time-logo.png" alt=""></div>
+        <span>ЗНАКОМСТВО С ПРИЛОЖЕНИЕМ</span>
+      </div>
+
+      <div class="intro-visual">
+        <img class="intro-main-logo" src="assets/school-time-logo.png" alt="SCHOOL TIME">
+      </div>
+
+      <div class="intro-copy">
+        <div class="eyebrow">ТВОЙ ДЕНЬ. ПОД КОНТРОЛЕМ.</div>
+        <h1>Учёба становится проще<span>.</span></h1>
+        <p>
+          SCHOOL TIME помогает организовать учебный день,
+          следить за уроками и всегда знать, сколько времени осталось.
+        </p>
+
+        <div class="intro-features">
+          <div class="intro-feature">
+            <span class="feature-symbol">01</span>
+            <div>
+              <strong>Расписание на неделю</strong>
+              <small>Создавай и редактируй свои уроки.</small>
+            </div>
+          </div>
+
+          <div class="intro-feature">
+            <span class="feature-symbol">02</span>
+            <div>
+              <strong>Умный таймер</strong>
+              <small>Следи за уроками и переменами.</small>
+            </div>
+          </div>
+
+          <div class="intro-feature">
+            <span class="feature-symbol">03</span>
+            <div>
+              <strong>Всё в одном месте</strong>
+              <small>Твоё расписание всегда под рукой.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-actions">
+        <button id="introContinue" class="intro-continue">
+          Начать пользоваться <span>→</span>
+        </button>
+        <button id="introSkip" class="intro-skip">Пропустить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="lessonModal">
+    <div class="modal glass">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">НАСТРОЙКА</div>
+          <h2 id="modalTitle">Новый урок</h2>
+        </div>
+        <button class="close-button" id="closeModal">✕</button>
+      </div>
+
+      <form id="lessonForm">
+        <input type="hidden" id="lessonId">
+
+        <label for="subjectInput">Название предмета</label>
+        <input id="subjectInput" type="text" maxlength="40"
+          placeholder="Например, Математика" required>
+
+        <div class="form-grid">
+          <div>
+            <label for="lessonStart">Начало</label>
+            <input id="lessonStart" type="time" value="08:00" required>
+          </div>
+          <div>
+            <label for="lessonDuration">Длительность (мин)</label>
+            <input id="lessonDuration" type="number" min="1" max="180" value="40" required>
+          </div>
+        </div>
+
+        <button class="primary-button" type="submit" id="saveLesson">
+          Сохранить урок
+        </button>
+        <button class="delete-button" type="button" id="deleteLesson" hidden>
+          Удалить урок
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
